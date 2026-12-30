@@ -1,0 +1,20 @@
+const MESSAGES: Record<string, string> = {
+  room_not_found: "Aucun salon avec ce code. Vérifie les 5 caractères affichés sur la TV.",
+  pseudo_taken: "Ce pseudo est déjà pris. Choisis-en un autre, ou demande à l'hôte de libérer ta place.",
+  host_is_screen: "Cet appareil affiche déjà la partie. Rejoins avec ton téléphone.",
+  room_full: "Le salon est complet (20 joueurs).",
+  game_finished: "Cette partie est terminée.",
+  not_a_link: "Ce n'est pas un lien. Dans TikTok ou Instagram : Partager, puis Copier le lien.",
+  unsupported_site: "Seuls les liens TikTok et Instagram marchent.",
+  photo_not_supported: "Les diaporamas photo ne marchent pas. Prends une vidéo.",
+  not_a_video: "Ce lien ne mène pas à une vidéo. Copie-le depuis la vidéo elle-même.",
+  unresolvable: "Impossible d'ouvrir ce lien. Recopie-le depuis l'app et réessaie.",
+  video_unavailable: "Cette vidéo est supprimée ou privée.",
+  duplicate_video: "Cette vidéo est déjà dans la partie. Prends-en une autre.",
+  quota_reached: "Tu as déjà mis toutes tes vidéos. Retires-en une pour la remplacer.",
+  submissions_closed: "La partie a commencé, on ne peut plus ajouter de vidéo.",
+  need_three_players: "Il faut au moins 3 joueurs avec une vidéo.",
+  vote_closed: "Trop tard, le vote est fermé.",
+  popup_blocked: "Ton navigateur a bloqué la fenêtre vidéo. Clique sur « Ouvrir la vidéo » et autorise les popups.",
+};
+export const explain = (code: string) => MESSAGES[code] ?? "Ça n'a pas marché. Vérifie ta connexion et réessaie.";

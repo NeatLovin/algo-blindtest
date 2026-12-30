@@ -1,0 +1,9 @@
+[auth]
+enable_anonymous_sign_ins = true
+
+[auth.rate_limit]
+anonymous_users = 200   # par heure et par IP : tout le monde est sur le même wifi
+
+# La fonction vérifie elle-même l'appelant (voir _shared/http.ts)
+[functions.submit-link]
+verify_jwt = false

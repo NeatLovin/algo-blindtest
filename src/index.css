@@ -1,0 +1,31 @@
+@import "tailwindcss";
+
+/* Un tapis de jeu vert, des étiquettes de prénom blanches, un seul jaune pour agir. */
+@theme {
+  --color-felt: #0f5c45;
+  --color-felt-deep: #0a4534;
+  --color-chalk: #f3faf6;
+  --color-ink: #10231c;
+  --color-sun: #ffcf33;
+  --font-sans: "Bricolage Grotesque Variable", system-ui, sans-serif;
+  --font-hand: "Caveat Brush", cursive;
+}
+
+@layer base {
+  html { background: var(--color-felt); color: var(--color-chalk); }
+  body { min-height: 100dvh; font-family: var(--font-sans); -webkit-tap-highlight-color: transparent; }
+  h1, h2 { font-weight: 800; line-height: 1.02; letter-spacing: -0.02em; text-wrap: balance; }
+  button { cursor: pointer; }
+  button:disabled { cursor: not-allowed; }
+  :focus-visible { outline: 3px solid var(--color-sun); outline-offset: 3px; }
+}
+
+@keyframes stick {
+  from { transform: scale(1.7) rotate(9deg); opacity: 0; }
+  60% { transform: scale(0.96) rotate(-4deg); opacity: 1; }
+  to { transform: scale(1) rotate(-3deg); }
+}
+.stick { animation: stick 380ms cubic-bezier(0.2, 0.9, 0.3, 1) both; }
+@media (prefers-reduced-motion: reduce) {
+  .stick { animation: none; transform: rotate(-3deg); }
+}
