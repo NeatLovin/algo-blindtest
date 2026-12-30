@@ -35,7 +35,7 @@ npm test
 npx supabase link --project-ref TON_PROJET
 npx supabase db push
 npx supabase functions deploy submit-link
-npx supabase secrets set APP_ORIGIN=https://ton-domaine
+npx supabase secrets set APP_ORIGIN=https://neatlovin.github.io
 cp .env.example .env.local
 ```
 
@@ -45,7 +45,16 @@ Dans le dashboard Supabase :
 2. Realtime Settings : désactive « Allow public access ».
 3. Active l'extension `pg_cron`, puis lance `supabase/cron.sql`.
 
-Ensuite, `npm run build` produit un site statique dans `dist/`, à poser sur n'importe quel hébergeur.
+### Site (GitHub Pages)
+
+Chaque push sur `main` lance les tests, construit le site et le publie sur https://neatlovin.github.io/algo-blindtest/.
+
+À faire une fois, dans les réglages du dépôt :
+
+1. Pages : choisis « GitHub Actions » comme source.
+2. Secrets and variables, Actions, onglet Variables : ajoute `VITE_SUPABASE_URL` et `VITE_SUPABASE_PUBLISHABLE_KEY`.
+
+Ces deux valeurs sont publiques par nature. La clé secrète Supabase ne doit jamais aller dans le dépôt ni dans ces variables.
 
 ## À savoir
 
